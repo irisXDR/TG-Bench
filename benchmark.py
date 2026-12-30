@@ -45,6 +45,7 @@ DC_HOSTS = {
 }
 RESULT_PREFIX = b"TG_BENCH_RESULT\t"
 PEER_PREFIX = b"TG_BENCH_PEER\t"
+BOT_SESSION_PREFIX = b"TG_BENCH_BOT_SESSION\t"
 READY = b"TG_BENCH_PHASE\tready"
 DONE = b"TG_BENCH_PHASE\tdone"
 FLOOD = re.compile(rb"\bFLOOD(?:_PREMIUM)?_WAIT_(\d{1,9})\b", re.I)
@@ -63,6 +64,14 @@ class Session:
     portable: str = field(repr=False)
 
 
+def runtime_env():
+    return {
+        key: os.environ[key]
+        for key in ("HOME", "PATH", "LANG", "LC_ALL", "TMPDIR", "SSL_CERT_FILE")
+        if key in os.environ
+    }
+
+
 @dataclass(frozen=True)
 class Credentials:
     api_id: int
@@ -73,11 +82,7 @@ class Credentials:
 
     def adapter_env(self, library, mode):
         session = self.sessions[mode]
-        env = {
-            key: os.environ[key]
-            for key in ("HOME", "PATH", "LANG", "LC_ALL", "TMPDIR", "SSL_CERT_FILE")
-            if key in os.environ
-        }
+        env = runtime_env()
         env.update(
             TG_API_ID=str(self.api_id),
             TG_DC_ID=str(session.dc),
@@ -139,26 +144,54 @@ def read_credentials(environ):
             raise ValueError
     except (KeyError, ValueError):
         raise SetupError("Set TG_API_ID and TG_API_HASH to your Telegram app credentials.") from None
-    sessions = {}
-    for mode in SIZE_BY_MODE:
-        name = f"TG_{mode.upper()}_SESSION"
-        try:
-            sessions[mode] = parse_session(environ[name].strip(), api_id, mode == "bot")
-        except (KeyError, ValueError):
-            raise SetupError(
-                f"{name} must be a production PyroBlack/Auragram session for the correct account and API ID.",
-            ) from None
+    try:
+        premium = parse_session(environ["TG_PREMIUM_SESSION"].strip(), api_id, False)
+    except (KeyError, ValueError):
+        raise SetupError(
+            "TG_PREMIUM_SESSION must be a production PyroBlack/Auragram session with a matching API ID."
+        ) from None
     try:
         chat_id = int(environ["TG_BENCH_CHAT_ID"])
         if not -(1 << 63) < chat_id < 0 or chat_id == -1_000_000_000_000:
             raise ValueError
     except (KeyError, ValueError):
         raise SetupError("Set TG_BENCH_CHAT_ID to a negative private group ID.") from None
-    return Credentials(api_id, api_hash, chat_id, sessions)
+    return Credentials(api_id, api_hash, chat_id, {"premium": premium})
+
+
+def read_bot_token(environ):
+    token = environ.get("TG_BOT_TOKEN", "").strip()
+    if not re.fullmatch(r"[1-9][0-9]{0,18}:[A-Za-z0-9_-]{1,128}", token):
+        raise SetupError("Set TG_BOT_TOKEN to the bot token from BotFather.")
+    bot_id = int(token.split(":", 1)[0])
+    if bot_id >= 1 << 63:
+        raise SetupError("Set TG_BOT_TOKEN to the bot token from BotFather.")
+    return token, bot_id
 
 
 def py_executable(bin_dir, library):
     return bin_dir / library / "bin" / "python"
+
+
+def bootstrap_bot(credentials, token, bot_id, bin_dir, work):
+    command = [str(py_executable(bin_dir, "pyroblack")), str(ROOT / "bootstrap_bot.py")]
+    env = runtime_env()
+    env.update(TG_API_ID=str(credentials.api_id), TG_API_HASH=credentials.api_hash)
+    try:
+        completed = subprocess.run(
+            command, cwd=work, env=env, input=token.encode("ascii"),
+            capture_output=True, timeout=120, check=True,
+        )
+        lines = [line[len(BOT_SESSION_PREFIX):] for line in completed.stdout.splitlines()
+                 if line.startswith(BOT_SESSION_PREFIX)]
+        if len(lines) != 1:
+            raise ValueError
+        session = parse_session(lines[0].decode("ascii"), credentials.api_id, True)
+        if session.user_id != bot_id:
+            raise ValueError
+    except (OSError, subprocess.SubprocessError, ValueError):
+        raise SetupError("Could not sign in the benchmark bot. Check TG_BOT_TOKEN and the Telegram app credentials.") from None
+    return replace(credentials, sessions={**credentials.sessions, "bot": session})
 
 
 def resolve_group(credentials, bin_dir, work):
@@ -495,6 +528,7 @@ def main():
     args = parser.parse_args()
     try:
         credentials = read_credentials(os.environ)
+        bot_token, bot_id = read_bot_token(os.environ)
         if sys.platform != "linux" or not Path("/proc/self/stat").is_file():
             raise SetupError("The live benchmark requires Linux process counters (/proc).")
         bin_dir = args.bin_dir.resolve()
@@ -507,6 +541,7 @@ def main():
         os.umask(0o077)
         with tempfile.TemporaryDirectory(prefix="tg-bench-", dir=os.getenv("RUNNER_TEMP")) as work:
             work = Path(work)
+            credentials = bootstrap_bot(credentials, bot_token, bot_id, bin_dir, work)
             credentials = resolve_group(credentials, bin_dir, work)
             results = execute(credentials, bin_dir, work)
         args.output.parent.mkdir(parents=True, exist_ok=True)

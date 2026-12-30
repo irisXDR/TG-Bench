@@ -17,22 +17,21 @@ No live results yet. Run the **Telegram benchmark** workflow to generate the cha
    Do not use a production group. The benchmark posts up to ten random test
    documents, about 22.5 GB total; it leaves them in the group for manual cleanup.
 2. Sign in once locally with PyroBlack or Auragram and export a session string
-   for **each** account (`await app.export_session_string()` in PyroBlack, or
-   `client.stored().export()` in Auragram). The bot can be authorized locally
-   with its token, but the workflow needs the **bot session string**, not the
-   token. Use dedicated sessions with matching Telegram application
-   credentials, and close the exporting clients before running. Do not use the
-   same sessions elsewhere while the workflow runs. The benchmark checks the
-   underlying identity and Premium status before measuring.
+   for the **Premium account** (`await app.export_session_string()` in PyroBlack,
+   or `client.stored().export()` in Auragram). Use the same Telegram application
+   credentials as the workflow, close the exporting client, and do not reuse
+   the session elsewhere while the workflow runs. For the **bot**, use its
+   BotFather token. TG-Bench signs it in once at startup, outside the timed
+   transfers, and reuses the in-memory session across all five clients.
 3. Set these as GitHub Actions secrets on `TG-Bench`. Use the
    `telegram-benchmark` environment if you want approval before live access.
-   Store the strings exactly as exported, without surrounding quotes.
+   Enter the token and exported session string without surrounding quotes.
 
 | Secret | Value |
 |---|---|
 | `TG_API_ID` | Telegram application ID |
 | `TG_API_HASH` | Telegram application hash |
-| `TG_BOT_SESSION` | Production PyroBlack/Auragram string for the bot |
+| `TG_BOT_TOKEN` | Bot token from BotFather |
 | `TG_PREMIUM_SESSION` | Production PyroBlack/Auragram string for the Premium user |
 | `TG_BENCH_CHAT_ID` | Signed numeric chat ID as returned by PyroBlack (`chat.id`) |
 
@@ -48,7 +47,7 @@ chat ID and membership before re-running.
    `telegram-benchmark` artifact from the run. The publish job uses the
    repository's `GITHUB_TOKEN`; do not add a personal access token.
 
-Treat session strings as account credentials. Never paste them into a GitHub
+Treat the bot token and session string as account credentials. Never paste them into a GitHub
 issue, workflow input, or commit. Only the live measurement step receives
 secrets. The publish job has no Telegram secrets, and artifacts contain only
 the chart, README and sanitized measurements.

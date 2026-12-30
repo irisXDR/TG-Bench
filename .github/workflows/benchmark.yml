@@ -47,7 +47,7 @@ jobs:
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
-          TG_BOT_SESSION: ${{ secrets.TG_BOT_SESSION }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_PREMIUM_SESSION: ${{ secrets.TG_PREMIUM_SESSION }}
           TG_BENCH_CHAT_ID: ${{ secrets.TG_BENCH_CHAT_ID }}
         run: python benchmark.py --bin-dir .bench-bin --output results/latest.json

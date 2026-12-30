@@ -1,17 +1,21 @@
 import base64
 import contextlib
+from dataclasses import replace
 import hashlib
 import io
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
+from types import SimpleNamespace
 from xml.etree import ElementTree
 
 import benchmark
+import bootstrap_bot
 import report
 
 
@@ -23,13 +27,19 @@ def session_string(bot, api_id=123, legacy=False):
     return base64.urlsafe_b64encode(data).decode().rstrip("=")
 
 
-def credentials():
+def premium_credentials():
     return benchmark.read_credentials({
         "TG_API_ID": "123",
         "TG_API_HASH": "0" * 32,
-        "TG_BOT_SESSION": session_string(True),
         "TG_PREMIUM_SESSION": session_string(False),
         "TG_BENCH_CHAT_ID": "-123",
+    })
+
+
+def credentials():
+    config = premium_credentials()
+    return replace(config, sessions={
+        **config.sessions, "bot": benchmark.parse_session(session_string(True), 123, True),
     })
 
 
@@ -52,15 +62,66 @@ class SessionTests(unittest.TestCase):
 
     def test_environment_only_passes_the_selected_session(self):
         config = credentials()
-        with patch.dict("os.environ", {"GITHUB_TOKEN": "example", "TG_BOT_SESSION": "example"}):
+        with patch.dict("os.environ", {"GITHUB_TOKEN": "example", "TG_BOT_TOKEN": "example"}):
             for library, key in [("gogram", "TG_GOGRAM_SESSION"), ("grammers", "TG_AUTH_KEY_HEX"),
                                  ("auragram", "TG_SESSION"), ("miniproto", "TG_SESSION")]:
                 with self.subTest(library=library):
                     env = config.adapter_env(library, "premium")
                     self.assertEqual({key} & env.keys(), {key})
                     self.assertEqual(env["TG_ACCOUNT_ID"], "2345")
-                    self.assertNotIn("TG_BOT_SESSION", env)
+                    self.assertNotIn("TG_BOT_TOKEN", env)
                     self.assertNotIn("GITHUB_TOKEN", env)
+
+    def test_bot_token_bootstrap_uses_private_input_and_reuses_the_session(self):
+        config = premium_credentials()
+        self.assertEqual(set(config.sessions), {"premium"})
+        token, bot_id = benchmark.read_bot_token({"TG_BOT_TOKEN": "2346:fake-token"})
+        stdout = benchmark.BOT_SESSION_PREFIX + session_string(True).encode("ascii") + b"\n"
+        with patch.object(benchmark.subprocess, "run", return_value=SimpleNamespace(stdout=stdout)) as run:
+            result = benchmark.bootstrap_bot(config, token, bot_id, Path("bin"), Path("work"))
+        args, kwargs = run.call_args
+        self.assertNotIn(token, args[0])
+        self.assertEqual(kwargs["input"], token.encode("ascii"))
+        self.assertNotIn("TG_BOT_TOKEN", kwargs["env"])
+        self.assertNotIn("TG_SESSION", kwargs["env"])
+        self.assertTrue(kwargs["capture_output"])
+        self.assertIs(result.sessions["premium"], config.sessions["premium"])
+        self.assertEqual(result.adapter_env("auragram", "bot")["TG_SESSION"], session_string(True))
+        self.assertEqual(result.adapter_env("grammers", "bot")["TG_ACCOUNT_ID"], "2346")
+
+    def test_bootstrap_rejects_wrong_identity_and_suppresses_child_diagnostics(self):
+        config = premium_credentials()
+        with patch.object(benchmark.subprocess, "run", return_value=SimpleNamespace(
+            stdout=benchmark.BOT_SESSION_PREFIX + session_string(True).encode("ascii"),
+        )):
+            with self.assertRaisesRegex(benchmark.SetupError, "TG_BOT_TOKEN"):
+                benchmark.bootstrap_bot(config, "1111:fake-token", 1111, Path("bin"), Path("work"))
+        failure = subprocess.CalledProcessError(1, ["bootstrap"], stderr=b"private synthetic diagnostic")
+        with patch.object(benchmark.subprocess, "run", side_effect=failure):
+            with self.assertRaises(benchmark.SetupError) as caught:
+                benchmark.bootstrap_bot(config, "2346:fake-token", 2346, Path("bin"), Path("work"))
+        self.assertNotIn("private synthetic diagnostic", str(caught.exception))
+
+
+class BotLoginTests(unittest.IsolatedAsyncioTestCase):
+    async def test_login_exports_only_the_expected_bot_and_disconnects(self):
+        client = SimpleNamespace(
+            connect=AsyncMock(return_value=False),
+            sign_in_bot=AsyncMock(return_value=SimpleNamespace(id=2346, is_bot=True)),
+            export_session_string=AsyncMock(return_value=session_string(True)),
+            disconnect=AsyncMock(),
+        )
+        self.assertEqual(await bootstrap_bot.export_bot_session(client, "2346:fake-token"), session_string(True))
+        client.sign_in_bot.assert_awaited_once_with("2346:fake-token")
+        client.export_session_string.assert_awaited_once()
+        client.disconnect.assert_awaited_once()
+        client.export_session_string.reset_mock()
+        client.disconnect.reset_mock()
+        client.sign_in_bot.return_value.id = 2347
+        with self.assertRaisesRegex(RuntimeError, "identity mismatch"):
+            await bootstrap_bot.export_bot_session(client, "2346:fake-token")
+        client.export_session_string.assert_not_awaited()
+        client.disconnect.assert_awaited_once()
 
 
 class MatrixTests(unittest.TestCase):
