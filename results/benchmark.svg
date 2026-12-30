@@ -1,0 +1,444 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1653" viewBox="0 0 1120 1653" role="img" aria-labelledby="title desc">
+<title id="title">Telegram transfer benchmark</title>
+<desc id="desc">Bot and Premium transfer throughput, plus mean CPU and sampled peak memory while idle and transferring. Bars are labeled by library, with the lowest and highest measured libraries listed for each phase.</desc>
+<rect width="100%" height="100%" fill="#f3f6f5"/>
+<g font-family="sans-serif" fill="#102b25">
+<text x="28" y="42" font-size="26" text-anchor="start" font-weight="bold">Telegram transfer benchmark</text>
+<text x="28" y="66" font-size="14" text-anchor="start">Five clients / Linux x86_64 / single pass per case</text>
+<rect x="24" y="90" width="524" height="322" rx="10" fill="#fff" stroke="#d7e2df"/>
+<text x="40" y="117" font-size="16" text-anchor="start" font-weight="bold">Bot (1.5 GB) / Throughput [MiB/s]</text>
+<text x="40" y="134" font-size="12" text-anchor="start">Higher is better</text>
+<text x="40" y="157" font-size="13" text-anchor="start" font-weight="bold">Upload</text>
+<text x="40" y="174" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="164" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="164" width="266.67" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="174" font-size="11" text-anchor="end">12.8</text>
+<text x="40" y="189" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="189" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="204" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="194" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="194" width="124.68" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="204" font-size="11" text-anchor="end">6.0</text>
+<text x="40" y="219" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="209" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="209" width="346.31" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="219" font-size="11" text-anchor="end">16.6</text>
+<text x="40" y="234" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="234" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 242h492" stroke="#d7e2df"/>
+<text x="40" y="256" font-size="11" text-anchor="start" font-weight="bold">Lowest: grammers</text>
+<text x="40" y="270" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="40" y="289" font-size="13" text-anchor="start" font-weight="bold">Download</text>
+<text x="40" y="306" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="296" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="296" width="322.34" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="306" font-size="11" text-anchor="end">15.5</text>
+<text x="40" y="321" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="321" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="336" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="326" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="326" width="104.49" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="336" font-size="11" text-anchor="end">5.0</text>
+<text x="40" y="351" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="341" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="341" width="352.00" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="351" font-size="11" text-anchor="end">16.9</text>
+<text x="40" y="366" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="366" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 374h492" stroke="#d7e2df"/>
+<text x="40" y="388" font-size="11" text-anchor="start" font-weight="bold">Lowest: grammers</text>
+<text x="40" y="402" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<rect x="572" y="90" width="524" height="322" rx="10" fill="#fff" stroke="#d7e2df"/>
+<text x="588" y="117" font-size="16" text-anchor="start" font-weight="bold">Premium (3 GB) / Throughput [MiB/s]</text>
+<text x="588" y="134" font-size="12" text-anchor="start">Higher is better</text>
+<text x="588" y="157" font-size="13" text-anchor="start" font-weight="bold">Upload</text>
+<text x="588" y="174" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="164" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="164" width="249.10" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="174" font-size="11" text-anchor="end">24.7</text>
+<text x="588" y="189" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="179" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="179" width="154.97" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="189" font-size="11" text-anchor="end">15.4</text>
+<text x="588" y="204" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="204" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="219" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="209" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="209" width="192.01" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="219" font-size="11" text-anchor="end">19.1</text>
+<text x="588" y="234" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="234" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 242h492" stroke="#d7e2df"/>
+<text x="588" y="256" font-size="11" text-anchor="start" font-weight="bold">Lowest: gogram</text>
+<text x="588" y="270" font-size="11" text-anchor="start" font-weight="bold">Highest: Auragram</text>
+<text x="588" y="289" font-size="13" text-anchor="start" font-weight="bold">Download</text>
+<text x="588" y="306" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="296" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="296" width="352.00" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="306" font-size="11" text-anchor="end">34.9</text>
+<text x="588" y="321" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="311" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="311" width="93.63" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="321" font-size="11" text-anchor="end">9.3</text>
+<text x="588" y="336" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="336" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="351" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="341" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="341" width="113.41" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="351" font-size="11" text-anchor="end">11.3</text>
+<text x="588" y="366" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="366" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 374h492" stroke="#d7e2df"/>
+<text x="588" y="388" font-size="11" text-anchor="start" font-weight="bold">Lowest: gogram</text>
+<text x="588" y="402" font-size="11" text-anchor="start" font-weight="bold">Highest: Auragram</text>
+<rect x="24" y="427" width="524" height="586" rx="10" fill="#fff" stroke="#d7e2df"/>
+<text x="40" y="454" font-size="16" text-anchor="start" font-weight="bold">Bot (1.5 GB) / Mean CPU [% of one core]</text>
+<text x="40" y="471" font-size="12" text-anchor="start">Lower is better</text>
+<text x="40" y="494" font-size="13" text-anchor="start" font-weight="bold">Idle before upload</text>
+<text x="40" y="511" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="501" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="501" width="0.00" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="511" font-size="11" text-anchor="end">0.0</text>
+<text x="40" y="526" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="123" y="516" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="516" width="0.00" height="10" rx="3" fill="#2374ab"/>
+<text x="530" y="526" font-size="11" text-anchor="end">0.0</text>
+<text x="40" y="541" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="531" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="531" width="0.00" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="541" font-size="11" text-anchor="end">0.0</text>
+<text x="40" y="556" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="546" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="546" width="0.00" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="556" font-size="11" text-anchor="end">0.0</text>
+<text x="40" y="571" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<rect x="123" y="561" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="561" width="0.00" height="10" rx="3" fill="#aa473d"/>
+<text x="530" y="571" font-size="11" text-anchor="end">0.0</text>
+<path d="M40 579h492" stroke="#d7e2df"/>
+<text x="40" y="593" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram, gogram, grammers, PyroBlack, miniproto</text>
+<text x="40" y="607" font-size="11" text-anchor="start" font-weight="bold">Highest: Auragram, gogram, grammers, PyroBlack, miniproto</text>
+<text x="40" y="626" font-size="13" text-anchor="start" font-weight="bold">Uploading</text>
+<text x="40" y="643" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="633" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="633" width="69.56" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="643" font-size="11" text-anchor="end">3.3</text>
+<text x="40" y="658" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="658" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="673" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="663" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="663" width="341.44" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="673" font-size="11" text-anchor="end">16.4</text>
+<text x="40" y="688" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="678" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="678" width="249.68" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="688" font-size="11" text-anchor="end">12.0</text>
+<text x="40" y="703" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="703" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 711h492" stroke="#d7e2df"/>
+<text x="40" y="725" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram</text>
+<text x="40" y="739" font-size="11" text-anchor="start" font-weight="bold">Highest: grammers</text>
+<text x="40" y="758" font-size="13" text-anchor="start" font-weight="bold">Idle before download</text>
+<text x="40" y="775" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="765" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="765" width="0.00" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="775" font-size="11" text-anchor="end">0.0</text>
+<text x="40" y="790" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="790" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="805" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="795" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="795" width="0.00" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="805" font-size="11" text-anchor="end">0.0</text>
+<text x="40" y="820" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="810" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="810" width="0.00" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="820" font-size="11" text-anchor="end">0.0</text>
+<text x="40" y="835" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="835" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 843h492" stroke="#d7e2df"/>
+<text x="40" y="857" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram, grammers, PyroBlack</text>
+<text x="40" y="871" font-size="11" text-anchor="start" font-weight="bold">Highest: Auragram, grammers, PyroBlack</text>
+<text x="40" y="890" font-size="13" text-anchor="start" font-weight="bold">Downloading</text>
+<text x="40" y="907" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="897" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="897" width="118.34" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="907" font-size="11" text-anchor="end">5.7</text>
+<text x="40" y="922" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="922" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="937" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="927" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="927" width="74.75" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="937" font-size="11" text-anchor="end">3.6</text>
+<text x="40" y="952" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="942" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="942" width="352.00" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="952" font-size="11" text-anchor="end">16.9</text>
+<text x="40" y="967" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="967" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 975h492" stroke="#d7e2df"/>
+<text x="40" y="989" font-size="11" text-anchor="start" font-weight="bold">Lowest: grammers</text>
+<text x="40" y="1003" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<rect x="572" y="427" width="524" height="586" rx="10" fill="#fff" stroke="#d7e2df"/>
+<text x="588" y="454" font-size="16" text-anchor="start" font-weight="bold">Premium (3 GB) / Mean CPU [% of one core]</text>
+<text x="588" y="471" font-size="12" text-anchor="start">Lower is better</text>
+<text x="588" y="494" font-size="13" text-anchor="start" font-weight="bold">Idle before upload</text>
+<text x="588" y="511" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="501" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="501" width="0.00" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="511" font-size="11" text-anchor="end">0.0</text>
+<text x="588" y="526" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="516" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="516" width="0.00" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="526" font-size="11" text-anchor="end">0.0</text>
+<text x="588" y="541" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="671" y="531" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="531" width="0.00" height="10" rx="3" fill="#92601a"/>
+<text x="1078" y="541" font-size="11" text-anchor="end">0.0</text>
+<text x="588" y="556" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="546" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="546" width="5.06" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="556" font-size="11" text-anchor="end">0.2</text>
+<text x="588" y="571" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<rect x="671" y="561" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="561" width="0.00" height="10" rx="3" fill="#aa473d"/>
+<text x="1078" y="571" font-size="11" text-anchor="end">0.0</text>
+<path d="M588 579h492" stroke="#d7e2df"/>
+<text x="588" y="593" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram, gogram, grammers, miniproto</text>
+<text x="588" y="607" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="588" y="626" font-size="13" text-anchor="start" font-weight="bold">Uploading</text>
+<text x="588" y="643" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="633" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="633" width="168.40" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="643" font-size="11" text-anchor="end">6.7</text>
+<text x="588" y="658" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="648" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="648" width="144.23" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="658" font-size="11" text-anchor="end">5.7</text>
+<text x="588" y="673" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="673" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="688" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="678" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="678" width="328.04" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="688" font-size="11" text-anchor="end">13.0</text>
+<text x="588" y="703" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="703" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 711h492" stroke="#d7e2df"/>
+<text x="588" y="725" font-size="11" text-anchor="start" font-weight="bold">Lowest: gogram</text>
+<text x="588" y="739" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="588" y="758" font-size="13" text-anchor="start" font-weight="bold">Idle before download</text>
+<text x="588" y="775" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="765" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="765" width="0.00" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="775" font-size="11" text-anchor="end">0.0</text>
+<text x="588" y="790" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="780" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="780" width="0.00" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="790" font-size="11" text-anchor="end">0.0</text>
+<text x="588" y="805" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="805" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="820" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="810" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="810" width="0.00" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="820" font-size="11" text-anchor="end">0.0</text>
+<text x="588" y="835" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="835" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 843h492" stroke="#d7e2df"/>
+<text x="588" y="857" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram, gogram, PyroBlack</text>
+<text x="588" y="871" font-size="11" text-anchor="start" font-weight="bold">Highest: Auragram, gogram, PyroBlack</text>
+<text x="588" y="890" font-size="13" text-anchor="start" font-weight="bold">Downloading</text>
+<text x="588" y="907" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="897" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="897" width="352.00" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="907" font-size="11" text-anchor="end">13.9</text>
+<text x="588" y="922" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="912" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="912" width="195.98" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="922" font-size="11" text-anchor="end">7.7</text>
+<text x="588" y="937" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="937" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="952" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="942" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="942" width="314.54" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="952" font-size="11" text-anchor="end">12.4</text>
+<text x="588" y="967" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="967" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 975h492" stroke="#d7e2df"/>
+<text x="588" y="989" font-size="11" text-anchor="start" font-weight="bold">Lowest: gogram</text>
+<text x="588" y="1003" font-size="11" text-anchor="start" font-weight="bold">Highest: Auragram</text>
+<rect x="24" y="1028" width="524" height="586" rx="10" fill="#fff" stroke="#d7e2df"/>
+<text x="40" y="1055" font-size="16" text-anchor="start" font-weight="bold">Bot (1.5 GB) / Sampled peak memory [MiB RSS]</text>
+<text x="40" y="1072" font-size="12" text-anchor="start">Lower is better</text>
+<text x="40" y="1095" font-size="13" text-anchor="start" font-weight="bold">Idle before upload</text>
+<text x="40" y="1112" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="1102" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1102" width="13.99" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="1112" font-size="11" text-anchor="end">6.3</text>
+<text x="40" y="1127" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="123" y="1117" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1117" width="29.96" height="10" rx="3" fill="#2374ab"/>
+<text x="530" y="1127" font-size="11" text-anchor="end">13.5</text>
+<text x="40" y="1142" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="1132" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1132" width="14.94" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="1142" font-size="11" text-anchor="end">6.7</text>
+<text x="40" y="1157" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="1147" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1147" width="168.78" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="1157" font-size="11" text-anchor="end">76.0</text>
+<text x="40" y="1172" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<rect x="123" y="1162" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1162" width="90.18" height="10" rx="3" fill="#aa473d"/>
+<text x="530" y="1172" font-size="11" text-anchor="end">40.6</text>
+<path d="M40 1180h492" stroke="#d7e2df"/>
+<text x="40" y="1194" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram</text>
+<text x="40" y="1208" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="40" y="1227" font-size="13" text-anchor="start" font-weight="bold">Uploading</text>
+<text x="40" y="1244" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="1234" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1234" width="106.61" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="1244" font-size="11" text-anchor="end">48.0</text>
+<text x="40" y="1259" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="1259" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="1274" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="1264" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1264" width="39.30" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="1274" font-size="11" text-anchor="end">17.7</text>
+<text x="40" y="1289" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="1279" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1279" width="284.96" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="1289" font-size="11" text-anchor="end">128.3</text>
+<text x="40" y="1304" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="1304" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 1312h492" stroke="#d7e2df"/>
+<text x="40" y="1326" font-size="11" text-anchor="start" font-weight="bold">Lowest: grammers</text>
+<text x="40" y="1340" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="40" y="1359" font-size="13" text-anchor="start" font-weight="bold">Idle before download</text>
+<text x="40" y="1376" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="1366" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1366" width="13.79" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="1376" font-size="11" text-anchor="end">6.2</text>
+<text x="40" y="1391" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="1391" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="1406" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="1396" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1396" width="15.14" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="1406" font-size="11" text-anchor="end">6.8</text>
+<text x="40" y="1421" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="1411" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1411" width="168.83" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="1421" font-size="11" text-anchor="end">76.0</text>
+<text x="40" y="1436" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="1436" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 1444h492" stroke="#d7e2df"/>
+<text x="40" y="1458" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram</text>
+<text x="40" y="1472" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="40" y="1491" font-size="13" text-anchor="start" font-weight="bold">Downloading</text>
+<text x="40" y="1508" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="123" y="1498" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1498" width="140.96" height="10" rx="3" fill="#00695d"/>
+<text x="530" y="1508" font-size="11" text-anchor="end">63.5</text>
+<text x="40" y="1523" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<text x="530" y="1523" font-size="11" text-anchor="end">n/a</text>
+<text x="40" y="1538" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="123" y="1528" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1528" width="27.89" height="10" rx="3" fill="#92601a"/>
+<text x="530" y="1538" font-size="11" text-anchor="end">12.6</text>
+<text x="40" y="1553" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="123" y="1543" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="123" y="1543" width="352.00" height="10" rx="3" fill="#8e4785"/>
+<text x="530" y="1553" font-size="11" text-anchor="end">158.5</text>
+<text x="40" y="1568" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="530" y="1568" font-size="11" text-anchor="end">n/a</text>
+<path d="M40 1576h492" stroke="#d7e2df"/>
+<text x="40" y="1590" font-size="11" text-anchor="start" font-weight="bold">Lowest: grammers</text>
+<text x="40" y="1604" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<rect x="572" y="1028" width="524" height="586" rx="10" fill="#fff" stroke="#d7e2df"/>
+<text x="588" y="1055" font-size="16" text-anchor="start" font-weight="bold">Premium (3 GB) / Sampled peak memory [MiB RSS]</text>
+<text x="588" y="1072" font-size="12" text-anchor="start">Lower is better</text>
+<text x="588" y="1095" font-size="13" text-anchor="start" font-weight="bold">Idle before upload</text>
+<text x="588" y="1112" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="1102" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1102" width="3.26" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="1112" font-size="11" text-anchor="end">6.1</text>
+<text x="588" y="1127" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="1117" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1117" width="7.08" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="1127" font-size="11" text-anchor="end">13.2</text>
+<text x="588" y="1142" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<rect x="671" y="1132" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1132" width="3.55" height="10" rx="3" fill="#92601a"/>
+<text x="1078" y="1142" font-size="11" text-anchor="end">6.6</text>
+<text x="588" y="1157" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="1147" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1147" width="40.61" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="1157" font-size="11" text-anchor="end">75.9</text>
+<text x="588" y="1172" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<rect x="671" y="1162" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1162" width="21.83" height="10" rx="3" fill="#aa473d"/>
+<text x="1078" y="1172" font-size="11" text-anchor="end">40.8</text>
+<path d="M588 1180h492" stroke="#d7e2df"/>
+<text x="588" y="1194" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram</text>
+<text x="588" y="1208" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="588" y="1227" font-size="13" text-anchor="start" font-weight="bold">Uploading</text>
+<text x="588" y="1244" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="1234" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1234" width="58.33" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="1244" font-size="11" text-anchor="end">109.1</text>
+<text x="588" y="1259" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="1249" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1249" width="352.00" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="1259" font-size="11" text-anchor="end">658.2</text>
+<text x="588" y="1274" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="1274" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="1289" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="1279" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1279" width="86.78" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="1289" font-size="11" text-anchor="end">162.3</text>
+<text x="588" y="1304" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="1304" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 1312h492" stroke="#d7e2df"/>
+<text x="588" y="1326" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram</text>
+<text x="588" y="1340" font-size="11" text-anchor="start" font-weight="bold">Highest: gogram</text>
+<text x="588" y="1359" font-size="13" text-anchor="start" font-weight="bold">Idle before download</text>
+<text x="588" y="1376" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="1366" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1366" width="3.36" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="1376" font-size="11" text-anchor="end">6.3</text>
+<text x="588" y="1391" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="1381" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1381" width="7.41" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="1391" font-size="11" text-anchor="end">13.9</text>
+<text x="588" y="1406" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="1406" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="1421" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="1411" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1411" width="40.61" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="1421" font-size="11" text-anchor="end">75.9</text>
+<text x="588" y="1436" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="1436" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 1444h492" stroke="#d7e2df"/>
+<text x="588" y="1458" font-size="11" text-anchor="start" font-weight="bold">Lowest: Auragram</text>
+<text x="588" y="1472" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="588" y="1491" font-size="13" text-anchor="start" font-weight="bold">Downloading</text>
+<text x="588" y="1508" font-size="12" text-anchor="start" font-weight="bold">Auragram</text>
+<rect x="671" y="1498" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1498" width="33.46" height="10" rx="3" fill="#00695d"/>
+<text x="1078" y="1508" font-size="11" text-anchor="end">62.6</text>
+<text x="588" y="1523" font-size="12" text-anchor="start" font-weight="bold">gogram</text>
+<rect x="671" y="1513" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1513" width="24.91" height="10" rx="3" fill="#2374ab"/>
+<text x="1078" y="1523" font-size="11" text-anchor="end">46.6</text>
+<text x="588" y="1538" font-size="12" text-anchor="start" font-weight="bold">grammers</text>
+<text x="1078" y="1538" font-size="11" text-anchor="end">n/a</text>
+<text x="588" y="1553" font-size="12" text-anchor="start" font-weight="bold">PyroBlack</text>
+<rect x="671" y="1543" width="352" height="10" rx="3" fill="#edf2f0"/>
+<rect x="671" y="1543" width="89.04" height="10" rx="3" fill="#8e4785"/>
+<text x="1078" y="1553" font-size="11" text-anchor="end">166.5</text>
+<text x="588" y="1568" font-size="12" text-anchor="start" font-weight="bold">miniproto</text>
+<text x="1078" y="1568" font-size="11" text-anchor="end">n/a</text>
+<path d="M588 1576h492" stroke="#d7e2df"/>
+<text x="588" y="1590" font-size="11" text-anchor="start" font-weight="bold">Lowest: gogram</text>
+<text x="588" y="1604" font-size="11" text-anchor="start" font-weight="bold">Highest: PyroBlack</text>
+<text x="28" y="1641" font-size="12" text-anchor="start">UTC 2026-12-30T12:21:24+00:00  |  Missing measurements are not plotted.</text>
+</g>
+</svg>

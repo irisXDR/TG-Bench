@@ -1,0 +1,516 @@
+{
+  "schema": 2,
+  "finished_at_utc": "2026-12-30T12:21:24+00:00",
+  "run_url": "https://github.com/irisXDR/TG-Bench/actions/runs/52727078150",
+  "host": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "logical_cpus": 4
+  },
+  "cooldown_s": 300,
+  "idle_baseline_s": 5,
+  "clients": {
+    "auragram": [
+      "Auragram",
+      "1.1.0"
+    ],
+    "gogram": [
+      "gogram",
+      "v2.0.0-beta1 (7222335)"
+    ],
+    "grammers": [
+      "grammers",
+      "0.12.0"
+    ],
+    "pyroblack": [
+      "PyroBlack",
+      "3.1.0"
+    ],
+    "miniproto": [
+      "miniproto",
+      "0.3.0"
+    ]
+  },
+  "results": [
+    {
+      "library": "auragram",
+      "mode": "bot",
+      "direction": "upload",
+      "expected_bytes": 1500000000,
+      "status": "ok",
+      "elapsed_s": 111.915185717,
+      "process_s": 117.58920449499999,
+      "mib_s": 12.782103388781486,
+      "idle": {
+        "seconds": 5.000358412000082,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 6.296875
+      },
+      "transfer": {
+        "seconds": 111.91560551499992,
+        "cpu_s": 3.73,
+        "cpu_pct": 3.332868533244966,
+        "peak_rss_mib": 48.0
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "auragram",
+      "mode": "bot",
+      "direction": "download",
+      "expected_bytes": 1500000000,
+      "status": "ok",
+      "elapsed_s": 92.588652418,
+      "process_s": 98.42341139600012,
+      "mib_s": 15.450181391032665,
+      "idle": {
+        "seconds": 5.000220367000111,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 6.20703125
+      },
+      "transfer": {
+        "seconds": 92.58897208100007,
+        "cpu_s": 5.25,
+        "cpu_pct": 5.670221714317248,
+        "peak_rss_mib": 63.46875
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": true
+    },
+    {
+      "library": "gogram",
+      "mode": "bot",
+      "direction": "upload",
+      "expected_bytes": 1500000000,
+      "status": "timeout",
+      "elapsed_s": null,
+      "process_s": 605.024654776,
+      "mib_s": null,
+      "idle": {
+        "seconds": 5.0003579020001325,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 13.48828125
+      },
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "gogram",
+      "mode": "bot",
+      "direction": "download",
+      "expected_bytes": 1500000000,
+      "status": "skipped_no_upload",
+      "elapsed_s": null,
+      "process_s": null,
+      "mib_s": null,
+      "idle": null,
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "grammers",
+      "mode": "bot",
+      "direction": "upload",
+      "expected_bytes": 1500000000,
+      "status": "ok",
+      "elapsed_s": 239.362763679,
+      "process_s": 245.1922283820004,
+      "mib_s": 5.976332544888969,
+      "idle": {
+        "seconds": 5.0001950440000655,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 6.7265625
+      },
+      "transfer": {
+        "seconds": 239.3633098260002,
+        "cpu_s": 39.16,
+        "cpu_pct": 16.360067893641045,
+        "peak_rss_mib": 17.6953125
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "grammers",
+      "mode": "bot",
+      "direction": "download",
+      "expected_bytes": 1500000000,
+      "status": "ok",
+      "elapsed_s": 285.61709269,
+      "process_s": 291.6207160230001,
+      "mib_s": 5.008493928484904,
+      "idle": {
+        "seconds": 5.000252079999882,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 6.81640625
+      },
+      "transfer": {
+        "seconds": 285.61734781799987,
+        "cpu_s": 10.23,
+        "cpu_pct": 3.581715213782717,
+        "peak_rss_mib": 12.55859375
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": true
+    },
+    {
+      "library": "pyroblack",
+      "mode": "bot",
+      "direction": "upload",
+      "expected_bytes": 1500000000,
+      "status": "ok",
+      "elapsed_s": 86.17924760100004,
+      "process_s": 93.62954218499999,
+      "mib_s": 16.599256949103083,
+      "idle": {
+        "seconds": 5.000259433000338,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 75.9921875
+      },
+      "transfer": {
+        "seconds": 86.17994638399978,
+        "cpu_s": 10.309999999999999,
+        "cpu_pct": 11.963340002627524,
+        "peak_rss_mib": 128.3046875
+      },
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "pyroblack",
+      "mode": "bot",
+      "direction": "download",
+      "expected_bytes": 1500000000,
+      "status": "ok",
+      "elapsed_s": 84.78615254200031,
+      "process_s": 92.66550924499916,
+      "mib_s": 16.871994208025257,
+      "idle": {
+        "seconds": 5.000226255000598,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 76.015625
+      },
+      "transfer": {
+        "seconds": 84.78666039200016,
+        "cpu_s": 14.299999999999999,
+        "cpu_pct": 16.865860660021045,
+        "peak_rss_mib": 158.48828125
+      },
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": true
+    },
+    {
+      "library": "miniproto",
+      "mode": "bot",
+      "direction": "upload",
+      "expected_bytes": 1500000000,
+      "status": "failed",
+      "elapsed_s": null,
+      "process_s": 243.2137212990001,
+      "mib_s": null,
+      "idle": {
+        "seconds": 5.000345961000676,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 40.6015625
+      },
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "miniproto",
+      "mode": "bot",
+      "direction": "download",
+      "expected_bytes": 1500000000,
+      "status": "skipped_no_upload",
+      "elapsed_s": null,
+      "process_s": null,
+      "mib_s": null,
+      "idle": null,
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "miniproto",
+      "mode": "premium",
+      "direction": "upload",
+      "expected_bytes": 3000000000,
+      "status": "failed",
+      "elapsed_s": null,
+      "process_s": 6.0165459729996655,
+      "mib_s": null,
+      "idle": {
+        "seconds": 5.000218368999413,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 40.8125
+      },
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "miniproto",
+      "mode": "premium",
+      "direction": "download",
+      "expected_bytes": 3000000000,
+      "status": "skipped_no_upload",
+      "elapsed_s": null,
+      "process_s": null,
+      "mib_s": null,
+      "idle": null,
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "pyroblack",
+      "mode": "premium",
+      "direction": "upload",
+      "expected_bytes": 3000000000,
+      "status": "ok",
+      "elapsed_s": 150.123598227,
+      "process_s": 157.5666276459997,
+      "mib_s": 19.057782940245232,
+      "idle": {
+        "seconds": 5.00020074800068,
+        "cpu_s": 0.010000000000000009,
+        "cpu_pct": 0.19999197040235814,
+        "peak_rss_mib": 75.93359375
+      },
+      "transfer": {
+        "seconds": 150.1240834299997,
+        "cpu_s": 19.46,
+        "cpu_pct": 12.962610365627222,
+        "peak_rss_mib": 162.26171875
+      },
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "pyroblack",
+      "mode": "premium",
+      "direction": "download",
+      "expected_bytes": 3000000000,
+      "status": "ok",
+      "elapsed_s": 254.15987871499965,
+      "process_s": 262.22038520000024,
+      "mib_s": 11.256784366138833,
+      "idle": {
+        "seconds": 5.000400683000407,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 75.9296875
+      },
+      "transfer": {
+        "seconds": 254.160526054,
+        "cpu_s": 31.590000000000003,
+        "cpu_pct": 12.429152744706021,
+        "peak_rss_mib": 166.48828125
+      },
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": true
+    },
+    {
+      "library": "grammers",
+      "mode": "premium",
+      "direction": "upload",
+      "expected_bytes": 3000000000,
+      "status": "timeout",
+      "elapsed_s": null,
+      "process_s": 605.0018170210005,
+      "mib_s": null,
+      "idle": {
+        "seconds": 5.000307379000333,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 6.64453125
+      },
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "grammers",
+      "mode": "premium",
+      "direction": "download",
+      "expected_bytes": 3000000000,
+      "status": "skipped_no_upload",
+      "elapsed_s": null,
+      "process_s": null,
+      "mib_s": null,
+      "idle": null,
+      "transfer": null,
+      "home_dc": 2,
+      "media_dc": null,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "gogram",
+      "mode": "premium",
+      "direction": "upload",
+      "expected_bytes": 3000000000,
+      "status": "ok",
+      "elapsed_s": 185.996398377,
+      "process_s": 192.47514752999996,
+      "mib_s": 15.382141666096581,
+      "idle": {
+        "seconds": 5.000345753000147,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 13.23828125
+      },
+      "transfer": {
+        "seconds": 185.9965917189993,
+        "cpu_s": 10.6,
+        "cpu_pct": 5.699029160714037,
+        "peak_rss_mib": 658.20703125
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": 0,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "gogram",
+      "mode": "premium",
+      "direction": "download",
+      "expected_bytes": 3000000000,
+      "status": "ok",
+      "elapsed_s": 307.845337154,
+      "process_s": 314.155226289,
+      "mib_s": 9.293702401565108,
+      "idle": {
+        "seconds": 5.000315937999403,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 13.86328125
+      },
+      "transfer": {
+        "seconds": 307.8457968590001,
+        "cpu_s": 23.84,
+        "cpu_pct": 7.744136916353361,
+        "peak_rss_mib": 46.578125
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": 4,
+      "reported_wait_s": null,
+      "sha256_verified": true
+    },
+    {
+      "library": "auragram",
+      "mode": "premium",
+      "direction": "upload",
+      "expected_bytes": 3000000000,
+      "status": "ok",
+      "elapsed_s": 115.716041144,
+      "process_s": 121.38426737000009,
+      "mib_s": 24.724514604318514,
+      "idle": {
+        "seconds": 5.000310600000375,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 6.09375
+      },
+      "transfer": {
+        "seconds": 115.71648494199871,
+        "cpu_s": 7.7,
+        "cpu_pct": 6.654194520218549,
+        "peak_rss_mib": 109.06640625
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": null
+    },
+    {
+      "library": "auragram",
+      "mode": "premium",
+      "direction": "download",
+      "expected_bytes": 3000000000,
+      "status": "ok",
+      "elapsed_s": 81.887784534,
+      "process_s": 88.52276481199988,
+      "mib_s": 34.938336230489256,
+      "idle": {
+        "seconds": 5.0003987650015915,
+        "cpu_s": 0.0,
+        "cpu_pct": 0.0,
+        "peak_rss_mib": 6.28125
+      },
+      "transfer": {
+        "seconds": 81.88825071999963,
+        "cpu_s": 11.39,
+        "cpu_pct": 13.9091993049721,
+        "peak_rss_mib": 62.55859375
+      },
+      "home_dc": 2,
+      "media_dc": 2,
+      "flood_waits": null,
+      "reported_wait_s": null,
+      "sha256_verified": true
+    }
+  ]
+}

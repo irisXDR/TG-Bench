@@ -7,7 +7,43 @@ bot, Premium account, and private group for every client in a run.
 <!-- benchmark:start -->
 ## Latest Benchmark
 
-No live results yet. Run the **Telegram benchmark** workflow to generate the chart.
+Finished `2026-12-30T12:21:24+00:00` ([workflow run](https://github.com/irisXDR/TG-Bench/actions/runs/52727078150)). [Raw results](results/latest.json).
+
+![Throughput, mean CPU, and peak RSS by library and phase](results/benchmark.svg)
+
+Successful cells show **MiB/s / observed flood waits**. `n/a` means not measured, not zero.
+
+| Client | Version | Bot upload | Bot download | Premium upload | Premium download |
+|---|---|---:|---:|---:|---:|
+| Auragram | `1.1.0` | 12.78 / n/a | 15.45 / n/a | 24.72 / n/a | 34.94 / n/a |
+| gogram | `v2.0.0-beta1 (7222335)` | timeout | skipped no upload | 15.38 / 0 | 9.29 / 4 |
+| grammers | `0.12.0` | 5.98 / n/a | 5.01 / n/a | timeout | skipped no upload |
+| PyroBlack | `3.1.0` | 16.60 / n/a | 16.87 / n/a | 19.06 / n/a | 11.26 / n/a |
+| miniproto | `0.3.0` | failed | skipped no upload | failed | skipped no upload |
+
+### CPU and Memory
+
+Cells show **mean CPU (% of one logical core) / sampled peak RSS**, measured separately during connected idle and transfer. CPU can exceed 100% with parallel work.
+
+**Bot**
+
+| Client | Idle before upload | Uploading | Idle before download | Downloading |
+|---|---:|---:|---:|---:|
+| Auragram | 0.0% / 6.3 MiB | 3.3% / 48.0 MiB | 0.0% / 6.2 MiB | 5.7% / 63.5 MiB |
+| gogram | 0.0% / 13.5 MiB | n/a | n/a | n/a |
+| grammers | 0.0% / 6.7 MiB | 16.4% / 17.7 MiB | 0.0% / 6.8 MiB | 3.6% / 12.6 MiB |
+| PyroBlack | 0.0% / 76.0 MiB | 12.0% / 128.3 MiB | 0.0% / 76.0 MiB | 16.9% / 158.5 MiB |
+| miniproto | 0.0% / 40.6 MiB | n/a | n/a | n/a |
+
+**Premium**
+
+| Client | Idle before upload | Uploading | Idle before download | Downloading |
+|---|---:|---:|---:|---:|
+| Auragram | 0.0% / 6.1 MiB | 6.7% / 109.1 MiB | 0.0% / 6.3 MiB | 13.9% / 62.6 MiB |
+| gogram | 0.0% / 13.2 MiB | 5.7% / 658.2 MiB | 0.0% / 13.9 MiB | 7.7% / 46.6 MiB |
+| grammers | 0.0% / 6.6 MiB | n/a | n/a | n/a |
+| PyroBlack | 0.2% / 75.9 MiB | 13.0% / 162.3 MiB | 0.0% / 75.9 MiB | 12.4% / 166.5 MiB |
+| miniproto | 0.0% / 40.8 MiB | n/a | n/a | n/a |
 <!-- benchmark:end -->
 
 ## Setup
