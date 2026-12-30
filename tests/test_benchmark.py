@@ -55,10 +55,14 @@ class SessionTests(unittest.TestCase):
         self.assertEqual((data["dc_id"], data["ip_addr"], data["app_id"]), (2, "149.154.167.51:443", 123))
         self.assertEqual(sess.portable, session_string(True))
 
-    def test_wrong_account_and_application_are_rejected(self):
-        for value, api_id, bot in [(session_string(True), 123, False), (session_string(False), 456, False)]:
-            with self.assertRaises(ValueError):
-                benchmark.parse_session(value, api_id, bot)
+    def test_wrong_account_kind_is_rejected(self):
+        with self.assertRaises(ValueError):
+            benchmark.parse_session(session_string(True), 123, False)
+
+    def test_embedded_api_id_does_not_need_to_match(self):
+        sess = benchmark.parse_session(session_string(False, api_id=456), 123, False)
+        self.assertEqual(sess.user_id, 2345)
+        self.assertEqual(sess.portable, session_string(False, api_id=123))
 
     def test_environment_only_passes_the_selected_session(self):
         config = credentials()

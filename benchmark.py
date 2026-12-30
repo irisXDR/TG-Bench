@@ -107,9 +107,10 @@ def parse_session(value, api_id, bot):
     data = base64.b64decode(value.rstrip("=") + "=" * (-len(value.rstrip("=")) % 4),
                             altchars=b"-_", validate=True)
     if len(data) == 271:
-        dc, embedded_api_id, test, key, user_id, is_bot = struct.unpack(">BIB256sQB", data)
-        if embedded_api_id not in (0, api_id):
-            raise ValueError("session API ID")
+        # api_id is metadata from the exporting client, not part of the
+        # authorization: a session exported under one app stays valid under
+        # any other, so only the (dc, key, user) triple is validated here.
+        dc, _embedded_api_id, test, key, user_id, is_bot = struct.unpack(">BIB256sQB", data)
     elif len(data) in (263, 267):
         fmt = ">BB256sIB" if len(data) == 263 else ">BB256sQB"
         dc, test, key, user_id, is_bot = struct.unpack(fmt, data)
@@ -148,7 +149,7 @@ def read_credentials(environ):
         premium = parse_session(environ["TG_PREMIUM_SESSION"].strip(), api_id, False)
     except (KeyError, ValueError):
         raise SetupError(
-            "TG_PREMIUM_SESSION must be a production PyroBlack/Auragram session with a matching API ID."
+            "TG_PREMIUM_SESSION must be a production PyroBlack/Auragram session for the Premium account."
         ) from None
     try:
         chat_id = int(environ["TG_BENCH_CHAT_ID"])
