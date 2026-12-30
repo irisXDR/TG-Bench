@@ -1,0 +1,13 @@
+/.bench-bin/
+/adapters/rust/target/
+/adapters/go/tgbench-*
+/adapters/go/tgbench
+__pycache__/
+*.pyc
+.env
+.env.*
+*.session
+*.session-*
+*.session.sqlite*
+*.redb
+*.bin

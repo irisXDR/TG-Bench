@@ -1,0 +1,29 @@
+[package]
+name = "tgbench-adapters"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "tgbench-auragram"
+path = "src/bin/auragram.rs"
+
+[[bin]]
+name = "tgbench-grammers"
+path = "src/bin/grammers.rs"
+
+[dependencies]
+anyhow = "1"
+auragram = "=1.1.0"
+grammers-client = "=0.12.0"
+grammers-mtsender = "=0.12.0"
+grammers-session = "=0.12.0"
+grammers-tl-types = "=0.12.0"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[lib]
+name = "tgbench_adapters"
+path = "src/lib.rs"
